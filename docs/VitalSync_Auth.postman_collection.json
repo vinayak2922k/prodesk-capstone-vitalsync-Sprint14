@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "VitalSync Sprint 14 Auth API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Register Doctor",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Elena Vance\",\n  \"email\": \"elena.vance@vitalsync.org\",\n  \"password\": \"ClinicalPass123\",\n  \"role\": \"DOCTOR\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Login Doctor",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) { pm.collectionVariables.set('token', json.token); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"elena.vance@vitalsync.org\",\n  \"password\": \"ClinicalPass123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Doctor Dashboard (Valid Token - 200)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/doctor/dashboard"
+      }
+    },
+    {
+      "name": "4. Doctor Dashboard (No Token - 401)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctor/dashboard"
+      }
+    },
+    {
+      "name": "5. Doctor Dashboard (Tampered Token - 401)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}tampered" }],
+        "url": "{{baseUrl}}/doctor/dashboard"
+      }
+    },
+    {
+      "name": "6. Patient Dashboard as Doctor (403 Forbidden)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/patient/dashboard"
+      }
+    }
+  ]
+}
