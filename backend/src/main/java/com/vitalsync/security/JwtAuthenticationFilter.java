@@ -60,7 +60,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 }
             }
         } catch (JwtException | IllegalArgumentException | UsernameNotFoundException ex) {
-            // Invalid, tampered, or expired token: leave context unauthenticated so EntryPoint returns 401.
             SecurityContextHolder.clearContext();
             request.setAttribute("auth_error", "Invalid or expired authentication token");
         }

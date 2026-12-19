@@ -59,7 +59,6 @@ input {
   outline-offset: 2px;
 }
 
-/* Split Auth Layout */
 .auth-shell {
   min-height: 100vh;
   display: grid;
@@ -176,7 +175,6 @@ input {
   font-size: 0.95rem;
 }
 
-/* Forms */
 .field-group {
   margin-bottom: 1.15rem;
 }
@@ -233,7 +231,6 @@ input {
   background: var(--teal-soft);
 }
 
-/* Segmented Role Control */
 .segmented-control {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -261,7 +258,6 @@ input {
   color: #FFFFFF;
 }
 
-/* Password Strength Hint */
 .strength-row {
   margin-top: 0.45rem;
   display: flex;
@@ -293,7 +289,6 @@ input {
   white-space: nowrap;
 }
 
-/* Buttons & Alerts */
 .btn-primary {
   width: 100%;
   padding: 0.78rem 1rem;
@@ -362,7 +357,6 @@ input {
   color: var(--ink-secondary);
 }
 
-/* Topbar & Page Shell (Landing, Dashboards, 404) */
 .site-header {
   display: flex;
   align-items: center;
@@ -474,7 +468,6 @@ input {
   word-break: break-word;
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .auth-shell {
     grid-template-columns: 1fr;

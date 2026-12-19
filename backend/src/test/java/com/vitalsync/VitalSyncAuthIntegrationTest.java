@@ -74,14 +74,12 @@ class VitalSyncAuthIntegrationTest {
         JsonNode regJson = objectMapper.readTree(regResult.getResponse().getContentAsString());
         String doctorToken = regJson.get("token").asText();
 
-        // Duplicate email -> 409 Conflict
         mockMvc.perform(post("/api/auth/register")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(doctorPayload))
             .andExpect(status().isConflict())
             .andExpect(jsonPath("$.status").value(409));
 
-        // Doctor can access /api/users/me and /api/doctor/dashboard
         mockMvc.perform(get("/api/users/me")
                 .header("Authorization", "Bearer " + doctorToken))
             .andExpect(status().isOk())
@@ -92,13 +90,11 @@ class VitalSyncAuthIntegrationTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.user.role").value("DOCTOR"));
 
-        // Doctor cannot access /api/patient/dashboard -> 403 Forbidden
         mockMvc.perform(get("/api/patient/dashboard")
                 .header("Authorization", "Bearer " + doctorToken))
             .andExpect(status().isForbidden())
             .andExpect(jsonPath("$.status").value(403));
 
-        // Missing or tampered token -> 401 Unauthorized
         mockMvc.perform(get("/api/doctor/dashboard"))
             .andExpect(status().isUnauthorized())
             .andExpect(jsonPath("$.status").value(401));

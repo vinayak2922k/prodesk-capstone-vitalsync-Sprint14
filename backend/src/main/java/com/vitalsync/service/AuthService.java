@@ -29,7 +29,6 @@ public class AuthService {
             throw new DuplicateEmailException("An account with this email already exists");
         }
 
-        // Always salt and hash password with BCrypt before persisting.
         User user = User.builder()
             .name(request.name().trim())
             .email(normalizedEmail)

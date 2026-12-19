@@ -83,21 +83,21 @@ $env:DB_URL="jdbc:postgresql://localhost:5432/vitalsync"
 $env:DB_USERNAME="postgres"
 $env:DB_PASSWORD="your_postgres_password"
 cd backend
-mvn spring-boot:run
+.\mvnw.cmd spring-boot:run
 ```
 
 **Option B — H2 In-Memory Fallback (No local DB needed):**
 
 ```powershell
 cd backend
-mvn spring-boot:run "-Dspring-boot.run.arguments=--spring.profiles.active=h2"
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--spring.profiles.active=h2"
 ```
 
 Run backend integration tests:
 
 ```powershell
 cd backend
-mvn test
+.\mvnw.cmd test
 ```
 
 ### 2. Frontend (React + Vite)

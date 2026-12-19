@@ -48,7 +48,6 @@ public class User {
     @Column(nullable = false, unique = true, length = 180)
     private String email;
 
-    // Stores BCrypt hash only; never raw password.
     @NotBlank(message = "Password is required")
     @Column(nullable = false, length = 255)
     private String password;

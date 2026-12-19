@@ -15,21 +15,21 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.Instant;
 
 @RestController
-@RequestMapping("/api/doctor")
+@RequestMapping("/api/patient")
 @RequiredArgsConstructor
-public class DoctorDashboardController {
+public class PatientDashboardController {
 
     private final UserRepository userRepository;
 
     @GetMapping("/dashboard")
-    @PreAuthorize("hasRole('DOCTOR')")
-    public DashboardResponse getDoctorDashboard(Authentication authentication) {
+    @PreAuthorize("hasRole('PATIENT')")
+    public DashboardResponse getPatientDashboard(Authentication authentication) {
         User user = userRepository.findByEmail(authentication.getName())
-            .orElseThrow(() -> new UsernameNotFoundException("Doctor user not found"));
+            .orElseThrow(() -> new UsernameNotFoundException("Patient user not found"));
         return new DashboardResponse(
-            "Doctor Clinical Workspace",
-            "Welcome back, Dr. " + user.getName(),
-            "Authentication and role-guarded clinical routing are active. Scheduling and timelines arrive in Sprint 15.",
+            "Patient Health Portal",
+            "Good day, " + user.getName(),
+            "Your VitalSync session is verified. Appointments and prescription summaries arrive in Sprint 15.",
             UserResponse.from(user),
             Instant.now()
         );
