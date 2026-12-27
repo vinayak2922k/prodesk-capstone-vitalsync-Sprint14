@@ -1,7 +1,8 @@
 import axios from 'axios';
 import { isTokenExpired, TOKEN_KEY, USER_KEY } from '../utils/token';
 
-const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
+const rawBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api').replace(/\/+$/, '');
+const baseURL = rawBaseUrl.endsWith('/api') ? rawBaseUrl : `${rawBaseUrl}/api`;
 
 const axiosClient = axios.create({
   baseURL,
